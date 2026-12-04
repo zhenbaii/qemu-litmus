@@ -42,14 +42,21 @@ static inline uint32_t load_tested(const uint32_t *addr)
 }
 #endif
 
+#ifndef CACHELINE_SIZE
+#ifdef __GCC_DESTRUCTIVE_SIZE
+#define CACHELINE_SIZE __GCC_DESTRUCTIVE_SIZE
+#else
+#define CACHELINE_SIZE 64
+#endif
+#endif
+
 struct cell {
-    uint32_t val;
-    uint8_t pad[60];
+    _Alignas(CACHELINE_SIZE) uint32_t val;
 };
 
-static _Alignas(64) struct cell x[BATCH], y[BATCH];
-static _Alignas(64) uint32_t out0[BATCH], out1[BATCH];
-static _Alignas(64) struct cell bar0, bar1;
+static struct cell x[BATCH], y[BATCH];
+static _Alignas(CACHELINE_SIZE) uint32_t out0[BATCH], out1[BATCH];
+static struct cell bar0, bar1;
 static uint32_t cpus[2], iterations, num_batches;
 
 static void pin_to_cpu(uint32_t cpu)
