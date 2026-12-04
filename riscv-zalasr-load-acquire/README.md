@@ -16,19 +16,19 @@ Each mode runs both variants:
 
 ## Files
 
-| File / Directory | Purpose |
+| File | Purpose |
 | :--- | :--- |
 | `zalasr_litmus.c` | RISC-V Zalasr guest litmus suite (standard C + `pthread`, `.insn` encodings for `lw.aqrl` / `lb.aqrl`, RV32 and RV64 compatible, optional `stress` threads) |
 | `native_litmus.c` | Native host hardware baseline probe (supports `AArch64`, `ARMv7`, and `x86_64`) |
 | `Makefile` | Builds guest and native binaries into `build/` |
 | `run.sh` | Runner script supporting version switching between `<xxx>` and `<xxx>-patched` |
-| `build/` | Build output directory (gitignored); also the default directory for QEMU binaries |
 
 ## Build
 
-All build artifacts are placed under `build/`:
+Create the `build/` directory (`mkdir -p build`; also created automatically by `make`); all build artifacts are placed under `build/`:
 
 ```sh
+mkdir -p build
 # Build RV32/RV64 guest binaries and host-native binary
 make
 
