@@ -193,7 +193,8 @@ printf 'Host: '
 uname -a
 
 if [ "$RUN_NATIVE" -eq 1 ]; then
-    echo "=== Native baseline ($NATIVE_BIN) ==="
+    echo ""
+    echo "=== Native baseline ==="
     "$NATIVE_BIN" "$ITERATIONS"
 fi
 
@@ -204,7 +205,8 @@ fi
 run_qemu() {
     label=$1
     qemu_bin=$2
-    echo "=== QEMU [$label] ($qemu_bin | -cpu ${GUEST},zalasr=true,ztso=false) ==="
+    echo ""
+    echo "=== QEMU [$label] (-cpu ${GUEST},zalasr=true,ztso=false) ==="
     "$qemu_bin" --version | head -n 1
     "$qemu_bin" -cpu "${GUEST},zalasr=true,ztso=false" "$LITMUS_BIN" "$ITERATIONS"
 }
