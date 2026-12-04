@@ -17,7 +17,7 @@ NATIVE_AARCH64_BIN := $(BUILD_DIR)/litmus_aarch64
 
 .PHONY: all rv32 rv64 native native-armv7 native-aarch64 cross clean
 
-all: rv32 rv64 native
+all: rv64 native
 
 rv32: $(RV32_BIN)
 

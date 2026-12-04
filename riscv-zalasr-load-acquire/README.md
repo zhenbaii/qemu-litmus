@@ -21,15 +21,18 @@ Create the `build/` directory (`mkdir -p build`; also created automatically by `
 
 ```sh
 mkdir -p build
-# Build RV32/RV64 guest binaries and host-native binary
+
+# Default: RV64 guest (requires riscv64-linux-gnu-gcc) + native baseline (uses host cc)
 make
 
-# Build individual targets
-make rv32            # -> build/litmus_rv32
-make rv64            # -> build/litmus_rv64
-make native          # -> build/litmus_native
-make native-aarch64  # -> build/litmus_aarch64 (static cross build)
-make native-armv7    # -> build/litmus_armv7   (static cross build)
+# Guest binaries (executed inside QEMU; require RISC-V cross-compilers)
+make rv64            # -> build/litmus_rv64    (uses $(RV64_CC), default riscv64-linux-gnu-gcc)
+make rv32            # -> build/litmus_rv32    (uses $(RV32_CC), requires riscv32-linux-gnu-gcc)
+
+# Native baseline binaries (executed directly on host hardware, without QEMU)
+make native          # -> build/litmus_native  (local host cc; use this when building on AArch64 directly)
+make native-aarch64  # -> build/litmus_aarch64 (static cross build for copying to an AArch64 host)
+make native-armv7    # -> build/litmus_armv7   (static cross build for copying to an ARMv7 board)
 
 # Remove build/ directory (back up manually copied QEMU binaries first or use --qemu-dir)
 make clean
