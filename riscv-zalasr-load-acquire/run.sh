@@ -146,31 +146,14 @@ fi
 LITMUS_BIN="$BUILD_DIR/litmus_${GUEST}"
 QEMU_ORIG_BIN="$QEMU_DIR/$QEMU_NAME"
 QEMU_PATCHED_BIN="$QEMU_DIR/${QEMU_NAME}-patched"
+NATIVE_BIN="$BUILD_DIR/litmus_native"
 
-find_native_bin() {
-    if [ -x "$BUILD_DIR/litmus_native" ]; then
-        printf '%s\n' "$BUILD_DIR/litmus_native"
-        return 0
-    fi
-    case "$HOST_ARCH" in
-        aarch64|arm64)
-            [ -x "$BUILD_DIR/litmus_aarch64" ] && { printf '%s\n' "$BUILD_DIR/litmus_aarch64"; return 0; }
-            ;;
-        arm*)
-            [ -x "$BUILD_DIR/litmus_armv7" ] && { printf '%s\n' "$BUILD_DIR/litmus_armv7"; return 0; }
-            ;;
-    esac
-    return 1
-}
-
-NATIVE_BIN=""
 if [ "$RUN_NATIVE" -eq 1 ]; then
-    if NATIVE_BIN=$(find_native_bin); then
-        :
-    elif [ "$NATIVE_ONLY" -eq 1 ]; then
-        echo "ERROR: native binary not found in $BUILD_DIR (run 'make native' or 'make native-aarch64')" >&2
-        exit 1
-    else
+    if [ ! -x "$NATIVE_BIN" ]; then
+        if [ "$NATIVE_ONLY" -eq 1 ]; then
+            echo "ERROR: native binary not found in $BUILD_DIR (run 'make native')" >&2
+            exit 1
+        fi
         RUN_NATIVE=0
     fi
 fi

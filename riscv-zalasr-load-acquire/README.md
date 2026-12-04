@@ -29,19 +29,18 @@ make
 make rv64            # -> build/litmus_rv64    (uses $(RV64_CC), default riscv64-linux-gnu-gcc)
 make rv32            # -> build/litmus_rv32    (uses $(RV32_CC), requires riscv32-linux-gnu-gcc)
 
-# Native baseline binaries (executed directly on host hardware, without QEMU)
-make native          # -> build/litmus_native  (local host cc; use this when building on AArch64 directly)
-make native-aarch64  # -> build/litmus_aarch64 (static cross build for copying to an AArch64 host)
-make native-armv7    # -> build/litmus_armv7   (static cross build for copying to an ARMv7 board)
+# Native baseline binary (executed directly on host hardware, without QEMU)
+make native          # -> build/litmus_native
 
 # Remove build/ directory (back up manually copied QEMU binaries first or use --qemu-dir)
 make clean
 ```
 
-Toolchain variables can be overridden on the command line:
+Toolchain variables can be overridden on the command line (including cross-compiling the native probe for another host):
 
 ```sh
-RV64_CC=riscv64-linux-gnu-gcc AARCH64_CC=aarch64-linux-gnu-gcc make rv64 native-aarch64
+RV64_CC=riscv64-linux-gnu-gcc make rv64
+CC=aarch64-linux-gnu-gcc LDFLAGS=-static make native
 ```
 
 ## QEMU Binary Naming Convention
